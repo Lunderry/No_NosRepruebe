@@ -1,17 +1,17 @@
 public class PilaAlpha
 {
-    private byte pila[];
+    private int[] pila;
     private byte cima;
 
     public PilaAlpha()
     {
-        this.pila = new byte[10];
+        this.pila = new int[10];
         this.cima = 0;
     }
 
     public PilaAlpha(byte dato)
     {
-        this.pila = new byte[dato];
+        this.pila = new int[dato];
         this.cima = 0;
     }
 
@@ -24,15 +24,15 @@ public class PilaAlpha
         }
     }
 
-    public byte quitar()
+    public int quitar()
     {
-        byte r;
+        int r;
         if (this.cima > 0)
         {
             this.cima--;
             r = this.pila[this.cima];
         } else {
-            r = null;
+            r = -1;
         }
         return r;
     }
@@ -65,21 +65,17 @@ public class PilaAlpha
 
     public void limpiarPila()
     {
-        while (this.cima > 0)
-        {
-            this.cima--;
-            this.pila[this.cima] = null;
-        }
+        this.cima = 0;
     }
 
-    public byte cimaPila()
+    public int cimaPila()
     {
-        byte r;
+        int r;
         if (this.cima > 0)
         {
             r = this.pila[this.cima - 1];
         } else {
-            r = null;
+            r = -1;
         }
         return r;
     }

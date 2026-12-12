@@ -42,6 +42,38 @@ public class ListaPersona {
         }
     }
 
+    public Persona quitar(String nombre) {
+        if (this.inicio == null) {
+            return null;
+        }
+
+        if (this.inicio.getDato().getNombre().equals(nombre)) {
+            Persona r = this.inicio.getDato();
+            this.inicio = this.inicio.getSiguiente();
+            return r;
+        }
+
+        NodoDeListaPersona actual = this.inicio;
+        while (actual.getSiguiente() != null && !actual.getSiguiente().getDato().getNombre().equals(nombre)) {
+            actual = actual.getSiguiente();
+        }
+
+        if (actual.getSiguiente() != null) {
+            Persona r = actual.getSiguiente().getDato();
+            actual.setSiguiente(actual.getSiguiente().getSiguiente());
+            return r;
+        }
+
+        return null;
+    }
+
+    public Persona inicio() {
+        if (this.inicio == null) {
+            return null;
+        }
+        return this.inicio.getDato();
+    }
+
     public boolean listaVacia() {
         boolean r;
 
@@ -57,11 +89,13 @@ public class ListaPersona {
     public boolean listaLlena() {
         boolean r;
 
-        if (this.inicio == null) {
-            r = false;
-        } else {
+        if (this.inicio != null) {
             r = true;
+        } else {
+            r = false;
         }
+
+        return r;
     }
 
     public void limpiarLista() {

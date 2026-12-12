@@ -1,94 +1,107 @@
-public class Cola
-{
-    private Audio[] cola;    
-    private short frente;
-    private short fin;
 
-    public Cola() { 
-        this.cola = new Audio[10];
+public class ColaPermutacion {
+    private byte[] cola;
+    private byte frente;
+    private byte fin;
+
+    public ColaPermutacion() {
+        this.cola = new byte[10];
         this.frente = 0;
         this.fin = 0;
     }
-    
-    public Cola(short tamaño) {
-        this.cola = new Audio[tamaño];
+
+    public ColaPermutacion(byte tamaño) {
+        if (tamaño < 0) {
+            tamaño = 0;
+        }
+        this.cola = new byte[tamaño];
         this.frente = 0;
         this.fin = 0;
     }
-    
-    public void insertar(Audio dato) {
+
+    public void insertar(byte dato) {
         if (this.fin < this.cola.length) {
             this.cola[this.fin] = dato;
             this.fin++;
         }
     }
-    
-    public Audio quitar() {
-        Audio r;
-        
+
+    public byte quitar() {
+        byte r;
+
         if (this.frente < this.fin) {
             r = this.cola[this.frente];
-            this.cola[this.frente] = null;
             this.frente++;
         } else {
-            r = null;
+            r = -1;
         }
-        
+
         return r;
     }
-    
+
     public boolean colaVacia() {
         boolean r;
-        r = this.frente == this.fin;
+
+        if (this.frente == this.fin) {
+            r = true;
+        } else {
+            r = false;
+        }
+
         return r;
     }
+
     public boolean colaLlena() {
         boolean r;
-        r = this.fin == this.cola.length;
+
+        if (this.fin == this.cola.length) {
+            r = true;
+        } else {
+            r = false;
+        }
+
         return r;
     }
-    
+
     public void limpiarCola() {
-        Audio r;
-        while (this.frente < this.fin) {
-            r = this.quitar();
+        int i;
+
+        for (i = this.frente; i < this.fin; i++) {
+            this.cola[i] = -1;
         }
         this.frente = 0;
         this.fin = 0;
     }
-    
-    public Audio frente() {
-        Audio r;
+
+    public byte frente() {
+        byte r;
         if (!this.colaVacia()) {
             r = this.cola[this.frente];
         } else {
-            r = null;
+            r = -1;
         }
         return r;
     }
-    
-    public short tamañoCola() {
-        short r;
-        r = (short) this.cola.length;
+
+    private byte tamañoCola() {
+        byte r;
+        r = (byte) this.cola.length;
         return r;
     }
-    
+
     public String toString() {
-        short i;
+        int i;
         String r;
-        
+
         r = "<";
-        
+
         for (i = this.frente; i < this.fin; i++) {
-            r = r + this.cola[i].getTitulo();
+            r = r + this.cola[i];
             if (i < this.fin - 1) {
                 r = r + "|";
             }
         }
-        r = r + "<";
+        r = r + ">";
         return r;
     }
 }
-
-
-
