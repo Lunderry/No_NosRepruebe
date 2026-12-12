@@ -9,10 +9,6 @@ public class ListaPermutacion {
         this.inicio = new NodoDeListaPermutacion(permutacion);
     }
 
-    public NodoDeListaPermutacion getInicioNodo() {
-        return this.inicio;
-    }
-
     public void insertar(ColaPermutacion permutacion) {
         NodoDeListaPermutacion nuevoNodo = new NodoDeListaPermutacion(permutacion);
         if (this.inicio == null) {
@@ -30,17 +26,14 @@ public class ListaPermutacion {
         ColaPermutacion r;
         NodoDeListaPermutacion actual;
 
-        // Si no se encuentra la permutacion, se devuelve null.
         r = null;
 
-        if (this.inicio != null && this.inicio.getDato().equals(permutacion)) {
-            // El nodo a quitar es el primero de la lista.
+        if (this.inicio != null && this.inicio.getDato() == permutacion) {
             r = this.inicio.getDato();
             this.inicio = this.inicio.getSiguiente();
         } else if (this.inicio != null) {
-            // Se busca el nodo anterior.
             actual = this.inicio;
-            while (actual.getSiguiente() != null && !actual.getSiguiente().getDato().equals(permutacion)) {
+            while (actual.getSiguiente() != null && actual.getSiguiente().getDato() != permutacion) {
                 actual = actual.getSiguiente();
             }
 
@@ -94,13 +87,22 @@ public class ListaPermutacion {
     }
 
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        NodoDeListaPermutacion actual = this.inicio;
-        while (actual != null) {
-            sb.append(actual.getDato().toString()).append(" -> ");
-            actual = actual.getSiguiente();
+        String r;
+        NodoDeListaPermutacion actual;
+
+        r = "[";
+
+        if (this.listaLlena()) {
+            actual = this.inicio;
+
+            while (actual != null) {
+                r += actual.getDato() + "| ";
+
+                actual = actual.getSiguiente();
+            }
         }
-        sb.append("null");
-        return sb.toString();
+
+        r += "<";
+        return r;
     }
 }

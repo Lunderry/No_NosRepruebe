@@ -31,9 +31,9 @@ public class NodoDeListaPermutacion {
     }
 
     public String toString() {
-        return "NodoDeListaPermutacion{" +
-                "dato=" + this.dato +
-                ", siguiente=" + (this.siguiente != null ? "NodoDeListaPermutacion" : "null") +
-                '}';
+       String r;
+        r = "Dato: " + this.dato;
+        r = r + ", Tiene NodoDeLista?: " + (this.siguiente == null);
+        return r;
     }
 }
