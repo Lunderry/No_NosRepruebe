@@ -5,7 +5,7 @@ public class PilaAlpha
 
     public PilaAlpha()
     {
-        this.pila = new int[10];
+        this.pila = new int[6];
         this.cima = 0;
     }
 
@@ -31,6 +31,7 @@ public class PilaAlpha
         {
             this.cima--;
             r = this.pila[this.cima];
+            this.pila[this.cima]=0;
         } else {
             r = -1;
         }
@@ -53,13 +54,14 @@ public class PilaAlpha
     public boolean pilaLlena()
     {
         boolean r;
-        if (this.cima == this.pila.length)
+        if(this.pila.length > this.cima)
         {
-            r = true;
-        } else {
-            r = false;
+            r=false;
         }
-
+        else
+        {
+            r=true;
+        }
         return r;
     }
 
@@ -86,14 +88,18 @@ public class PilaAlpha
         r = (byte) this.pila.length;
         return r;
     }
-
+    
+    @Override
     public String toString()
     {
-        String r = "";
-        for (int i = 0; i < this.cima; i++)
+        String r;
+        int i;
+        r = "[";
+        for (i = 0; i < this.cima; i++)
         {
-            r += this.pila[i] + " ";
+            r += this.pila[i] + "|";
         }
+        r = r + ">";
         return r;
     }
 }

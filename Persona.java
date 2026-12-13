@@ -40,10 +40,10 @@ public class Persona {
     }
 
     public byte numCaracteresTotales() {
-        int longitud;
-        longitud = this.nombre.length();
+        byte longitud;
+        longitud = (byte) this.nombre.length();
     
-        return (byte) longitud;
+        return longitud;
     }
 
     public byte numCaracteresNombre() {

@@ -5,7 +5,7 @@ public class ColaPermutacion {
     private byte fin;
 
     public ColaPermutacion() {
-        this.cola = new byte[10];
+        this.cola = new byte[6];
         this.frente = 0;
         this.fin = 0;
     }
@@ -64,10 +64,10 @@ public class ColaPermutacion {
     }
 
     public void limpiarCola() {
-        int i;
-
-        for (i = this.frente; i < this.fin; i++) {
-            this.cola[i] = -1;
+        while(this.fin > 0)
+        {
+            this.fin--;
+            this.cola[this.fin]=0;
         }
         this.frente = 0;
         this.fin = 0;
@@ -101,7 +101,7 @@ public class ColaPermutacion {
                 r = r + "|";
             }
         }
-        r = r + ">";
+        r = r + "<";
         return r;
     }
 }

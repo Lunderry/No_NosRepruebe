@@ -1,0 +1,15 @@
+#BlueJ class context
+comment0.target=NodoDeListaPermutacion
+comment1.params=
+comment1.target=NodoDeListaPermutacion()
+comment2.params=dato
+comment2.target=NodoDeListaPermutacion(ColaPermutacion)
+comment3.params=dato
+comment3.target=void\ setDato(ColaPermutacion)
+comment4.params=siguiente
+comment4.target=void\ setSiguiente(NodoDeListaPermutacion)
+comment5.params=
+comment5.target=ColaPermutacion\ getDato()
+comment6.params=
+comment6.target=NodoDeListaPermutacion\ getSiguiente()
+numComments=7

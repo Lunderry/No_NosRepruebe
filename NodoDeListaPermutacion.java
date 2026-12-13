@@ -29,11 +29,4 @@ public class NodoDeListaPermutacion {
     public NodoDeListaPermutacion getSiguiente() {
         return this.siguiente;
     }
-
-    public String toString() {
-       String r;
-        r = "Dato: " + this.dato;
-        r = r + ", Tiene NodoDeLista?: " + (this.siguiente == null);
-        return r;
-    }
 }

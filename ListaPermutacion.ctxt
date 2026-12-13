@@ -1,0 +1,21 @@
+#BlueJ class context
+comment0.target=ListaPermutacion
+comment1.params=
+comment1.target=ListaPermutacion()
+comment2.params=permutacion
+comment2.target=ListaPermutacion(ColaPermutacion)
+comment3.params=permutacion
+comment3.target=void\ insertar(ColaPermutacion)
+comment4.params=permutacion
+comment4.target=ColaPermutacion\ quitar(ColaPermutacion)
+comment5.params=
+comment5.target=boolean\ listaVacia()
+comment6.params=
+comment6.target=boolean\ listaLlena()
+comment7.params=
+comment7.target=void\ limpiarLista()
+comment8.params=
+comment8.target=ColaPermutacion\ inicio()
+comment9.params=
+comment9.target=java.lang.String\ toString()
+numComments=10

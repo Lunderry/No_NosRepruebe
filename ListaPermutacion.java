@@ -10,15 +10,22 @@ public class ListaPermutacion {
     }
 
     public void insertar(ColaPermutacion permutacion) {
-        NodoDeListaPermutacion nuevoNodo = new NodoDeListaPermutacion(permutacion);
-        if (this.inicio == null) {
-            this.inicio = nuevoNodo;
-        } else {
-            NodoDeListaPermutacion actual = this.inicio;
-            while (actual.getSiguiente() != null) {
+        NodoDeListaPermutacion nuevo;
+        nuevo = new NodoDeListaPermutacion(permutacion);
+        NodoDeListaPermutacion actual;
+        if(this.inicio != null)
+        {
+            actual = this.inicio;
+            //Recorrido para encontrar el ultimo nodo
+            while(actual.getSiguiente() != null)
+            {
                 actual = actual.getSiguiente();
             }
-            actual.setSiguiente(nuevoNodo);
+            actual.setSiguiente(nuevo);
+        }
+        else
+        {
+            this.inicio = nuevo;
         }
     }
 
