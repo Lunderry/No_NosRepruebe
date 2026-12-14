@@ -16,10 +16,13 @@ public class Aplicacion
         byte mesC;
         byte pesos[];
         byte elementosBase[];
+        byte permutacion[];
         short matrizCostos[][];
         short difFechas;
         long menorCosto;
         long costo;
+        long costoTotalTodas;
+        long alphas[];
 
         int i;
         int j;
@@ -32,6 +35,8 @@ public class Aplicacion
         matrizCostos = new short[6][6];
         elementosBase = new byte[6];
         usados = new boolean[6];
+        alphas = new long[6];
+        permutacion = new byte[6];
         listaPermutacion = new ListaPermutacion();
 
         //guardar persona
@@ -89,7 +94,6 @@ public class Aplicacion
         for (i = 0; i < 6; i++) {
             System.out.println(personas[i].getNombre());
         }
-        System.out.println(personas);
 
         //Obtener pesos y colocarlos en el vector de pesos
         for (i = 0; i < 6; i++) {
@@ -142,6 +146,7 @@ public class Aplicacion
                 auxChar = (auxChar >= 'A' && auxChar <= 'Z') ? (char) (auxChar + 32) : auxChar;
 
                 /*
+                1 2 3 4 5 6
                 b c d f g h 
                 j k l m n p 
                 q r s t v w 
@@ -186,18 +191,15 @@ public class Aplicacion
                         break;
                 }
 
-                // Vocal, espacio u otro caracter: no cuenta, seguir con la siguiente letra
                 if (auxByte == 0) {
                     continue;
                 }
 
-                // El byte ya lo uso otra persona: probar con la siguiente consonante
                 if (usados[auxByte - 1]) {
                     auxByte = 0;
                 }
             }
 
-            // Ninguna consonante dio un byte libre: usar el menor byte no usado
             if (auxByte == 0) {
                 auxByte = 1;
 
@@ -212,7 +214,6 @@ public class Aplicacion
         }
 
         for (k = 0; k < 2; k++) {
-            //primera permutacion de la familia: 3, 5, 1, 6, 2, 4
             colaPermutacion = new ColaPermutacion((byte) elementosBase.length);
             for (i = elementosBase.length; i > 0; i--) {
                 colaPermutacion.insertar(elementosBase[i - 1]);
@@ -234,21 +235,14 @@ public class Aplicacion
                 listaPermutacion.insertar(colaPermutacion);
             }
 
-            // Suma de alphas (formula correcta):
-            // alpha_actual = d_actual + suma(C[alpha_actual][alpha_multiplicada] * alpha_multiplicada)
-            // recorriendo cada permutacion de atras hacia adelante.
-            long costoTotalTodas = 0;
-            long alphas[] = new long[6];
-            byte permutacion[] = new byte[6];
-            int numeroPermutacion = 0;
 
+            //Suma de alphas
+            costoTotalTodas = 0;
             menorCosto = Long.MAX_VALUE;
             menorPermutacion = null;
 
             while (!listaPermutacion.listaVacia()) {
-                numeroPermutacion++;
 
-                // Obtener la permutacion (los bytes 1..6) desde la cola
                 colaPermutacion = listaPermutacion.inicio();
                 listaPermutacion.quitar(colaPermutacion);
 
@@ -262,7 +256,6 @@ public class Aplicacion
                 for (i = 5; i >= 0; i--) {
                     alphas[i] = pesos[permutacion[i] - 1];
 
-                    // j = alphas que ya se calcularon (estan despues en la permutacion)
                     for (j = i + 1; j < 6; j++) {
                         alphas[i] = alphas[i]
                                 + (long) matrizCostos[permutacion[i] - 1][permutacion[j] - 1] * alphas[j];
@@ -271,18 +264,14 @@ public class Aplicacion
                     pilaAlpha.insertar(alphas[i]);
                 }
 
-                // Sumar todas las alphas con la pila
                 costo = 0;
 
                 while (!pilaAlpha.pilaVacia()) {
                     costo = costo + pilaAlpha.quitar();
                 }
 
-                System.out.print("P" + numeroPermutacion + " = (");
                 for (i = 0; i < 6; i++) {
-                    System.out.print(permutacion[i]);
                     if (i < 5) {
-                        System.out.print(", ");
                     }
                 }
                 System.out.println(")  Costo total = " + costo);
@@ -304,6 +293,7 @@ public class Aplicacion
             System.out.println("Permutacion con menor costo: " + menorPermutacion
                     + "  Costo total = " + menorCosto);
 
+            System.out.println("Permutacion numero " + (k + 1));
             for (i = 5; i >= 0; i--) {
                 {
                     elementosBase[i] = menorPermutacion.quitar();
