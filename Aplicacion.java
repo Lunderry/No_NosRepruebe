@@ -12,6 +12,7 @@ public class Aplicacion
         Persona auxPer;
         String nombre;
         boolean usados[];
+        boolean mismoPrimerNombre;
         byte diaC;
         byte mesC;
         byte pesos[];
@@ -64,32 +65,42 @@ public class Aplicacion
 
             }
         }
-        // for (i = 0; i < 6; i++) {
-        //     System.out.println(personas[i].getNombre() );
-        // }
-        // //ordenar alfabeticamente por el nombre completo
-        // for(i = 0; i < 5; i++)
-        // {
-        //     for (j = 0; j < 5 - i; j++) {
-        //         if (personas[j].numCaracteresNombre() == personas[j + 1].numCaracteresNombre()) {
+        // Ordenar por numero de caracteres del primer nombre; si empatan, alfabeticamente
+        for (i = 0; i < 5; i++) {
+            for (j = 0; j < 5 - i; j++) {
+                if (personas[j].numCaracteresNombre() > personas[j + 1].numCaracteresNombre()) {
+                    auxPer = personas[j];
+                    personas[j] = personas[j + 1];
+                    personas[j + 1] = auxPer;
+                } else if (personas[j].numCaracteresNombre() == personas[j + 1].numCaracteresNombre()) {
 
-        //             if (personas[j].getNombre().compareTo(personas[j + 1].getNombre()) > 0) {
-        //                 aux = personas[j];
-        //                 personas[j] = personas[j + 1];
-        //                 personas[j + 1] = aux;
-        //             } else if (personas[j].getNombre().compareTo(personas[j + 1].getNombre()) == 0) {
-        //                 if (personas[j].numConsonantesSiguienteApellido() < personas[j + 1].numConsonantesSiguienteApellido()) {
-        //                     aux = personas[j];
-        //                     personas[j] = personas[j + 1];
-        //                     personas[j + 1] = aux;
-        //                 }
-        //             }
-        //             aux = personas[j];
-        //             personas[j] = personas[j + 1];
-        //             personas[j + 1] = aux;
-        //         }
-        //     }
-        // }
+                    mismoPrimerNombre = true;
+
+                    //checar si el primer nombre es igual
+                    for (k = 0; k < personas[j].numCaracteresNombre() && mismoPrimerNombre; k++) {
+
+                        if (personas[j].getNombre().charAt(k) != personas[j + 1].getNombre().charAt(k)) {
+                            mismoPrimerNombre = false;
+                        }
+                    }
+
+                    if (!mismoPrimerNombre) {
+                        // El primer nombre es distinto: ordena alfabeticamente
+                        if (personas[j].getNombre().compareTo(personas[j + 1].getNombre()) > 0) {
+                            auxPer = personas[j];
+                            personas[j] = personas[j + 1];
+                            personas[j + 1] = auxPer;
+                        }
+                    } else {
+                        if (personas[j].obtenerConsonantes(2).length < personas[j + 1].obtenerConsonantes(2).length) {
+                            auxPer = personas[j];
+                            personas[j] = personas[j + 1];
+                            personas[j + 1] = auxPer;
+                        }
+                    }
+                }
+            }
+        }
 
         for (i = 0; i < 6; i++) {
             System.out.println(personas[i].getNombre());

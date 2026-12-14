@@ -39,6 +39,14 @@ public class Persona {
         return this.mesC;
     }
 
+
+    public byte numCaracteresNombre() {
+        byte r;
+
+        r = (byte) obtenerCaracteres(1).length;
+        return r;
+    }
+    
     public byte numCaracteresTotales() {
         byte longitud;
         longitud = (byte) this.nombre.length();
@@ -46,20 +54,93 @@ public class Persona {
         return longitud;
     }
 
+    public char[] obtenerCaracteres(int numeroNombre) {
+        char[] r;
+        int i;
+        int palabra;
+        int inicio;
+        int total;
 
+        r = new char[0];
 
-    public byte numCaracteresNombre() {
-        byte numCaracteres;
-        byte i;
+        if (numeroNombre >= 1) {
+            palabra = 1;
+            i = 0;
 
-        for (i = 0; i < this.nombre.length(); i++) {
-            if (this.nombre.charAt(i) == ' ') {
-                break;
+            // Saltar espacios iniciales
+            while (i < this.nombre.length() && this.nombre.charAt(i) == ' ') {
+                i++;
+            }
+
+            // Avanzar hasta la palabra pedida
+            while (i < this.nombre.length() && palabra < numeroNombre) {
+                if (this.nombre.charAt(i) == ' ') {
+                    while (i < this.nombre.length() && this.nombre.charAt(i) == ' ') {
+                        i++;
+                    }
+                    palabra++;
+                } else {
+                    i++;
+                }
+            }
+
+            if (palabra == numeroNombre) {
+                inicio = i;
+
+                while (i < this.nombre.length() && this.nombre.charAt(i) != ' ') {
+                    i++;
+                }
+
+                total = i - inicio;
+                r = new char[total];
+
+                for (i = 0; i < total; i++) {
+                    r[i] = this.nombre.charAt(inicio + i);
+                }
             }
         }
-        numCaracteres = (byte) i;
 
-        return numCaracteres;
+        return r;
+    }
+
+    public char[] obtenerConsonantes(int numeroNombre) {
+        char[] r;
+        char[] caracteres;
+        char[] auxCaracteres;
+        char c;
+        int i;
+        int j;
+
+        r = new char[0];
+        caracteres = this.obtenerCaracteres(numeroNombre);
+
+        for (i = 0; i < totalCaracteres(caracteres); i++) {
+            c = Character.toLowerCase(caracteres[i]);
+
+            if (Character.isLetter(c)
+                    && c != 'a' && c != 'e' && c != 'i' && c != 'o' && c != 'u'
+                    && c != 'á' && c != 'é' && c != 'í' && c != 'ó' && c != 'ú' && c != 'ü') {
+                auxCaracteres = new char[r.length + 1];
+
+                for (j = 0; j < r.length; j++) {
+                    auxCaracteres[j] = r[j];
+                }
+
+                auxCaracteres[r.length] = c;
+                r = auxCaracteres;
+            }
+        }
+
+        return r;
+    }
+
+    // Devuelve el total de caracteres de un arreglo char
+    public int totalCaracteres(char[] lista) {
+        int r;
+
+        r = lista.length;
+
+        return r;
     }
 
     public short calcularDiaDelAño() {
