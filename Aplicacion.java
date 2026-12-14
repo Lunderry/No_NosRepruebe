@@ -1,6 +1,19 @@
 import java.util.Scanner;
+
+/**
+ * Ejecuta el programa principal del equipo: captura 6 personas, las ordena por longitud del
+ * primer nombre con sus desempates, calcula pesos, matriz de costos, permutaciones y valores
+ * alpha para encontrar la permutación de menor costo.
+ */
 public class Aplicacion
 {
+    /**
+     * Punto de entrada del programa. Lee los datos de 6 personas y las ordena por número de
+     * caracteres del primer nombre; si empatan, alfabéticamente, y si el primer nombre es el
+     * mismo, por cantidad de consonantes del segundo nombre. Después calcula la matriz de
+     * costos entre cumpleaños, genera las permutaciones, obtiene sus valores alpha y muestra
+     * la de menor costo total.
+     */
     public static void main()
     {
         Scanner sc = new Scanner(System.in);
@@ -224,6 +237,7 @@ public class Aplicacion
             System.out.println(elementosBase[i]);
         }
 
+        //repetir cola
         for (k = 0; k < 2; k++) {
             colaPermutacion = new ColaPermutacion((byte) elementosBase.length);
             for (i = elementosBase.length; i > 0; i--) {
@@ -281,10 +295,6 @@ public class Aplicacion
                     costo = costo + pilaAlpha.quitar();
                 }
 
-                for (i = 0; i < 6; i++) {
-                    if (i < 5) {
-                    }
-                }
                 System.out.println(")  Costo total = " + costo);
 
                 costoTotalTodas = costoTotalTodas + costo;
