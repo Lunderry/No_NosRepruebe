@@ -276,7 +276,6 @@ public class Aplicacion
                 for (i = 5; i >= 0; i--) {
                     alphaActual = pesos[permutacion[i] - 1];
 
-                    // Sacar de la pila los alphas ya calculados (posiciones j > i)
                     for (j = i + 1; j < 6; j++) {
                         alphasTemporales[j] = pilaAlpha.quitar();
                     }
@@ -287,7 +286,6 @@ public class Aplicacion
                                         * alphasTemporales[j];
                     }
 
-                    // Regresar los alphas anteriores y guardar el alpha actual en la pila
                     for (j = 5; j > i; j--) {
                         pilaAlpha.insertar(alphasTemporales[j]);
                     }
