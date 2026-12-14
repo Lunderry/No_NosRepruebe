@@ -37,7 +37,8 @@ public class Aplicacion
         long menorCosto;
         long costo;
         long costoTotalTodas;
-        long alphas[];
+        long alphaActual;
+        long alphasTemporales[];
 
         int i;
         int j;
@@ -50,7 +51,7 @@ public class Aplicacion
         matrizCostos = new short[6][6];
         elementosBase = new byte[6];
         usados = new boolean[6];
-        alphas = new long[6];
+        alphasTemporales = new long[6];
         permutacion = new byte[6];
         listaPermutacion = new ListaPermutacion();
 
@@ -273,15 +274,24 @@ public class Aplicacion
 
                 // i = posicion del alpha actual
                 for (i = 5; i >= 0; i--) {
-                    alphas[permutacion[i] - 1] = pesos[permutacion[i] - 1];
+                    alphaActual = pesos[permutacion[i] - 1];
 
+                    // Sacar de la pila los alphas ya calculados (posiciones j > i)
                     for (j = i + 1; j < 6; j++) {
-                        alphas[permutacion[i] - 1] = alphas[permutacion[i] - 1]
-                                + (long) matrizCostos[permutacion[i] - 1][permutacion[j] - 1]
-                                        * alphas[permutacion[j] - 1];
+                        alphasTemporales[j] = pilaAlpha.quitar();
                     }
 
-                    pilaAlpha.insertar(alphas[permutacion[i] - 1]);
+                    for (j = i + 1; j < 6; j++) {
+                        alphaActual = alphaActual
+                                + (long) matrizCostos[permutacion[i] - 1][permutacion[j] - 1]
+                                        * alphasTemporales[j];
+                    }
+
+                    // Regresar los alphas anteriores y guardar el alpha actual en la pila
+                    for (j = 5; j > i; j--) {
+                        pilaAlpha.insertar(alphasTemporales[j]);
+                    }
+                    pilaAlpha.insertar(alphaActual);
                 }
 
                 // El costo de la permutacion es el alpha de su primer elemento (cima de la pila)
