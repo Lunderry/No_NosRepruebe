@@ -24,6 +24,7 @@ public class Aplicacion
         Persona personas[];
         Persona auxPer;
         String nombre;
+    char[] caracteres;
         boolean usados[];
         boolean mismoPrimerNombre;
         byte diaC;
@@ -56,7 +57,7 @@ public class Aplicacion
         //guardar persona
         for (i = 0; i < 6; i++) {
             System.out.println("Datos de la persona " + i);
-            System.out.println("Nombre de la persona:");
+            System.out.println("Nombre de la persona (En minuscula y sin acentos):");
             nombre = sc.nextLine();
             System.out.println("Mes de cumpleaños de la persona (en numero):");
             mesC = sc.nextByte();
@@ -99,13 +100,13 @@ public class Aplicacion
 
                     if (!mismoPrimerNombre) {
                         // El primer nombre es distinto: ordena alfabeticamente
-                        if (personas[j].getNombre().compareTo(personas[j + 1].getNombre()) > 0) {
+                        if (personas[j].getNombre().compareTo(personas[j + 1].getNombre())>=0) {
                             auxPer = personas[j];
                             personas[j] = personas[j + 1];
                             personas[j + 1] = auxPer;
                         }
                     } else {
-                        if (personas[j].obtenerConsonantes(2).length < personas[j + 1].obtenerConsonantes(2).length) {
+                        if (personas[j].obtenerConsonantes((byte) 2).length < personas[j + 1].obtenerConsonantes((byte) 2).length) {
                             auxPer = personas[j];
                             personas[j] = personas[j + 1];
                             personas[j + 1] = auxPer;
@@ -134,7 +135,7 @@ public class Aplicacion
             for (j = 0; j < 6; j++) {
                 difFechas = (short) (personas[j].calcularDiaDelAño() - personas[i].calcularDiaDelAño());
                 if (difFechas < 0) {
-                    matrizCostos[i][j] = (short) (365 + difFechas);
+                    matrizCostos[i][j] = (short) (difFechas + 365 );
                 } else {
                     matrizCostos[i][j] = difFechas;
                 }
@@ -144,12 +145,6 @@ public class Aplicacion
             System.out.println();
         }
 
-        for (i = 0; i < 6; i++) {
-            for (j = 0; j < 6; j++) {
-                System.out.print(matrizCostos[i][j] + " ");
-            }
-            System.out.println();
-        }
         //colaPermutacion de personas por numero de caracteres del primer nombre, si son iguales, por orden alfabetico del primer nombre, si son iguales, por numero de consonantes del siguiente apellido
 
         // Asignar a cada persona un byte (1..6) segun la primera consonante de su
@@ -166,8 +161,6 @@ public class Aplicacion
 
             for (j = 0; j < auxPer.getNombre().length() && auxByte == 0; j++) {
                 auxChar = auxPer.getNombre().charAt(j);
-                //cambio de bits assci
-                auxChar = (auxChar >= 'A' && auxChar <= 'Z') ? (char) (auxChar + 32) : auxChar;
 
                 /*
                 1 2 3 4 5 6
@@ -180,12 +173,12 @@ public class Aplicacion
                     case 'b':
                     case 'j':
                     case 'q':
-                    case 'x':
+                    case 'r':
                         auxByte = 1;
                         break;
                     case 'c':
                     case 'k':
-                    case 'r':
+                    case 'x':
                     case 'y':
                         auxByte = 2;
                         break;
@@ -234,10 +227,10 @@ public class Aplicacion
 
             elementosBase[i] = auxByte;
             usados[auxByte - 1] = true;
-            System.out.println(elementosBase[i]);
+            System.out.print(elementosBase[i] + ", ");
         }
 
-        //repetir cola
+        //repetir permutacion dos veces.
         for (k = 0; k < 2; k++) {
             colaPermutacion = new ColaPermutacion((byte) elementosBase.length);
             for (i = elementosBase.length; i > 0; i--) {
@@ -260,42 +253,41 @@ public class Aplicacion
                 listaPermutacion.insertar(colaPermutacion);
             }
 
-
             //Suma de alphas
             costoTotalTodas = 0;
             menorCosto = Long.MAX_VALUE;
             menorPermutacion = null;
 
             while (!listaPermutacion.listaVacia()) {
-
                 colaPermutacion = listaPermutacion.inicio();
                 listaPermutacion.quitar(colaPermutacion);
+                String a = colaPermutacion.toString();
 
-                for (i = 0; i < 6; i++) {
+                System.out.println("Permutacion agarrada");
+                for (i = 5; i >= 0; i--) {
                     permutacion[i] = colaPermutacion.quitar();
+                    System.out.print(permutacion[i] +  ", ");
                 }
-
+                System.out.println("");
                 pilaAlpha = new PilaAlpha();
 
                 // i = posicion del alpha actual
                 for (i = 5; i >= 0; i--) {
-                    alphas[i] = pesos[permutacion[i] - 1];
+                    alphas[permutacion[i] - 1] = pesos[permutacion[i] - 1];
 
                     for (j = i + 1; j < 6; j++) {
-                        alphas[i] = alphas[i]
-                                + (long) matrizCostos[permutacion[i] - 1][permutacion[j] - 1] * alphas[j];
+                        alphas[permutacion[i] - 1] = alphas[permutacion[i] - 1]
+                                + (long) matrizCostos[permutacion[i] - 1][permutacion[j] - 1]
+                                        * alphas[permutacion[j] - 1];
                     }
 
-                    pilaAlpha.insertar(alphas[i]);
+                    pilaAlpha.insertar(alphas[permutacion[i] - 1]);
                 }
 
-                costo = 0;
+                // El costo de la permutacion es el alpha de su primer elemento (cima de la pila)
+                costo = pilaAlpha.quitar();
 
-                while (!pilaAlpha.pilaVacia()) {
-                    costo = costo + pilaAlpha.quitar();
-                }
-
-                System.out.println(")  Costo total = " + costo);
+                System.out.println(a + ")  Costo total = " + costo);
 
                 costoTotalTodas = costoTotalTodas + costo;
 
@@ -315,10 +307,8 @@ public class Aplicacion
                     + "  Costo total = " + menorCosto);
 
             System.out.println("Permutacion numero " + (k + 1));
-            for (i = 5; i >= 0; i--) {
-                {
-                    elementosBase[i] = menorPermutacion.quitar();
-                }
+            for (i = 0; i < 6; i++) {
+                elementosBase[i] = menorPermutacion.quitar();
             }
 
         }
