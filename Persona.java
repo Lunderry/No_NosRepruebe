@@ -15,7 +15,7 @@ public class Persona {
 
     // Setters
     public void setNombre(String nombre) {
-        this.nombre = nombre.trim();
+        this.nombre = nombre;
     }
 
     public void setDiaC(byte diaC) {
@@ -46,6 +46,8 @@ public class Persona {
         return longitud;
     }
 
+
+
     public byte numCaracteresNombre() {
         byte numCaracteres;
         byte i;
@@ -62,7 +64,9 @@ public class Persona {
 
     public short calcularDiaDelAño() {
         short r;
-        short[] diasAntesDelMes = {
+        short[] diasAntesDelMes;
+        
+        diasAntesDelMes = new short[]{
                 0, // enero
                 31, // febrero
                 59, // marzo
@@ -76,9 +80,6 @@ public class Persona {
                 304, // noviembre
                 334 // diciembre
         };
-        if (this.mesC < 1 || this.mesC > 12 || this.diaC < 1 || this.diaC > 31) {
-            return -1;
-        }
         r = (short) (diasAntesDelMes[this.mesC - 1] + this.diaC - 1);
         return r;
     }

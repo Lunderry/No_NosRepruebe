@@ -1,21 +1,21 @@
 public class PilaAlpha
 {
-    private int[] pila;
+    private long[] pila;
     private byte cima;
 
     public PilaAlpha()
     {
-        this.pila = new int[6];
+        this.pila = new long[6];
         this.cima = 0;
     }
 
     public PilaAlpha(byte dato)
     {
-        this.pila = new int[dato];
+        this.pila = new long[dato];
         this.cima = 0;
     }
 
-    public void insertar(byte dato)
+    public void insertar(long dato)
     {
         if (this.cima < this.pila.length)
         {
@@ -24,9 +24,9 @@ public class PilaAlpha
         }
     }
 
-    public int quitar()
+    public long quitar()
     {
-        int r;
+        long r;
         if (this.cima > 0)
         {
             this.cima--;
@@ -70,9 +70,9 @@ public class PilaAlpha
         this.cima = 0;
     }
 
-    public int cimaPila()
+    public long cimaPila()
     {
-        int r;
+        long r;
         if (this.cima > 0)
         {
             r = this.pila[this.cima - 1];
