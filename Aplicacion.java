@@ -50,7 +50,7 @@ public class Aplicacion
         pesos = new byte[6];
         matrizCostos = new short[6][6];
         elementosBase = new byte[6];
-        usados = new boolean[6];
+        usados = new boolean[6]; //es para que sepamos que permutaciones ya se usaron
         alphasTemporales = new long[6];
         permutacion = new byte[6];
         listaPermutacion = new ListaPermutacion();
@@ -58,7 +58,7 @@ public class Aplicacion
         //guardar persona
         for (i = 0; i < 6; i++) {
             System.out.println("Datos de la persona " + i);
-            System.out.println("Nombre de la persona (En minuscula y sin acentos):");
+            System.out.println("Nombre de la persona (En minuscula):");
             nombre = sc.nextLine();
             System.out.println("Mes de cumpleaños de la persona (en numero):");
             mesC = sc.nextByte();
@@ -83,30 +83,34 @@ public class Aplicacion
         // Ordenar por numero de caracteres del primer nombre; si empatan, alfabeticamente
         for (i = 0; i < 5; i++) {
             for (j = 0; j < 5 - i; j++) {
+                //si uno tiene mayor a otro
                 if (personas[j].numCaracteresNombre() > personas[j + 1].numCaracteresNombre()) {
                     auxPer = personas[j];
                     personas[j] = personas[j + 1];
                     personas[j + 1] = auxPer;
+                //si son iguales
                 } else if (personas[j].numCaracteresNombre() == personas[j + 1].numCaracteresNombre()) {
 
                     mismoPrimerNombre = true;
 
                     //checar si el primer nombre es igual
                     for (k = 0; k < personas[j].numCaracteresNombre() && mismoPrimerNombre; k++) {
-
+                        // checa si tiene los dos el primer nombre
                         if (personas[j].getNombre().charAt(k) != personas[j + 1].getNombre().charAt(k)) {
                             mismoPrimerNombre = false;
+                            break;
                         }
                     }
 
                     if (!mismoPrimerNombre) {
-                        // El primer nombre es distinto: ordena alfabeticamente
+                        // el primer nombre es distinto: ordena alfabeticamente
                         if (personas[j].getNombre().compareTo(personas[j + 1].getNombre())>=0) {
                             auxPer = personas[j];
                             personas[j] = personas[j + 1];
                             personas[j + 1] = auxPer;
                         }
                     } else {
+                        //por el conteo de consonantes 
                         if (personas[j].obtenerConsonantes((byte) 2).length < personas[j + 1].obtenerConsonantes((byte) 2).length) {
                             auxPer = personas[j];
                             personas[j] = personas[j + 1];
@@ -117,17 +121,11 @@ public class Aplicacion
             }
         }
 
-        for (i = 0; i < 6; i++) {
-            System.out.println(personas[i].getNombre());
-        }
-
-        //Obtener pesos y colocarlos en el vector de pesos
+        //ordenar personas
         for (i = 0; i < 6; i++) {
             pesos[i] = personas[i].numCaracteresTotales();
-        }
-
-        //pesos
-        for (i = 0; i < 6; i++) {
+            //
+            System.out.println(personas[i].getNombre());
             System.out.println(pesos[i]);
         }
 
@@ -146,11 +144,6 @@ public class Aplicacion
             System.out.println();
         }
 
-        //colaPermutacion de personas por numero de caracteres del primer nombre, si son iguales, por orden alfabetico del primer nombre, si son iguales, por numero de consonantes del siguiente apellido
-
-        // Asignar a cada persona un byte (1..6) segun la primera consonante de su
-        // nombre cuyo byte aun no haya sido usado. Si ninguna consonante sirve,
-        // se toma el menor byte que no este usado.
 
         for (i = 0; i < 6; i++) {
             elementosBase[i] = 0;
@@ -160,6 +153,7 @@ public class Aplicacion
             auxPer = personas[i];
             auxByte = 0;
 
+            //recorrido de nombre
             for (j = 0; j < auxPer.getNombre().length() && auxByte == 0; j++) {
                 auxChar = auxPer.getNombre().charAt(j);
 
@@ -209,15 +203,18 @@ public class Aplicacion
                         break;
                 }
 
+                //si no encontro nada
                 if (auxByte == 0) {
                     continue;
                 }
 
+                //si ya esta usado
                 if (usados[auxByte - 1]) {
                     auxByte = 0;
                 }
             }
 
+            //si al final no encontro nada
             if (auxByte == 0) {
                 auxByte = 1;
 
@@ -228,6 +225,7 @@ public class Aplicacion
 
             elementosBase[i] = auxByte;
             usados[auxByte - 1] = true;
+
             System.out.print(elementosBase[i] + ", ");
         }
 
